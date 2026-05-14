@@ -31,6 +31,17 @@
     "tailwindcss": "^3.4.10",
     "typescript": "5.3.3"
   },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "@swc/core",
+      "core-js",
+      "esbuild",
+      "lmdb",
+      "msgpackr-extract",
+      "sharp"
+    ]
+  },
   "manifest": {
     "host_permissions": [
       "https://*/*",
