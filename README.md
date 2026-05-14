@@ -7,6 +7,29 @@
 > 移除了对 postbot.exmay.com 云端服务的依赖，**无需注册/登录**即可直接使用本地多平台发布功能。
 > 原始项目版权归 GitCoffee Team 所有，遵循 GitCoffee Open Source License (Apache 2.0 + 附加条款)。
 > 本项目仅修改了登录/发布流程，保留了原始 LOGO、品牌标识及版权信息。详见 [NOTICE](./NOTICE) 文件。
+
+---
+
+## 下载安装
+
+### 下载
+
+[**点击下载 PostBot-Offline v1.1.20 ZIP 包**](https://github.com/Markjinli/PostBot-Offline/releases/download/v1.1.20-offline/PostBot-Offline-v1.1.20.zip)
+
+> 文件大小约 1.2MB，下载后解压即可使用，无需编译。
+
+### 安装（3 步）
+
+```
+1. 打开 Chrome 浏览器，地址栏输入 chrome://extensions 并回车
+2. 打开右上角「开发者模式」开关
+3. 将下载解压后的文件夹拖入浏览器窗口，或点击「加载已解压的扩展程序」选择文件夹
+```
+
+安装完成后，浏览器右上角会出现 PostBot 图标。打开任意文章页面，点击页面右侧的紫色悬浮按钮即可提取内容并发布。
+
+---
+
 <h4 align="center">
 	一款开源的多平台内容同步分发生产力工具（离线版·无需登录）。
 	<br />
