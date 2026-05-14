@@ -12,6 +12,9 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * MODIFIED: PostBot-Offline fork — doLogin opens local modal instead of server page.
+ * See NOTICE file for details.
  */
 import { getReaderData } from "~media/parser";
 
@@ -30,7 +33,8 @@ export const handleMessage = (request, sender, sendResponse) => {
     let userInfo = {};
     switch (request.action) {
         case 'doLogin':
-            window.open(`${getPostBotBaseUrl()}/exmay/postbot/media/publish`, '_blank');
+            state.rangType = 'content';
+            state.isModalVisible = true;
             sendResponse({});
             break;
         case 'getContent':

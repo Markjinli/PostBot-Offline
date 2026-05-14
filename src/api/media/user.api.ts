@@ -12,33 +12,23 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * MODIFIED: PostBot-Offline fork — mock login/offline mode, no server required.
+ * See NOTICE file for details.
  */
 import { getPostBotBaseUrl } from "~config/config";
 import { getHeaders } from "../index";
 
 export const isLoginApi = async(params) => {
-    const response = await fetch(`${getPostBotBaseUrl()}/exmay/api/ums/member/islogin`, {
-        method: 'POST',
-        headers: getHeaders(),
-        credentials: 'include',
-        body: JSON.stringify(params),
-      });
-      if (response.ok) {
-        const body = await response.json();
-        return body;
-      }
-      return null;
+    return { data: { login: true } };
 }
 
 export const userInfoApi = async(params) => {
-  const response = await fetch(`${getPostBotBaseUrl()}/exmay/api/member/center/info`, {
-      method: 'GET',
-      headers: getHeaders(),
-      credentials: 'include',
-    });
-    if (response.ok) {
-      const body = await response.json();
-      return body;
+  return {
+    data: {
+      nickname: 'PostBot (离线模式)',
+      avatarUrl: 'https://cdn.exmay.com/exmay/exmay-app/static/images/postbot_logo.png',
+      profile: '本地发布 — 无需登录',
     }
-    return null;
+  };
 }

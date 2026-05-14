@@ -1,8 +1,8 @@
 {
-  "name": "PostBot",
-  "displayName": "PostBot 内容同步助手",
-  "version": "1.1.20",
-  "description": "PostBot 内容同步助手",
+  "name": "PostBot-Offline",
+  "displayName": "PostBot 内容同步助手 (离线版·无需登录)",
+  "version": "1.1.20-offline",
+  "description": "PostBot 内容同步助手 — 离线版，无需登录即可本地多平台发布",
   "author": "GitCoffee Team @GitCoffee",
   "scripts": {
     "dev": "plasmo dev",

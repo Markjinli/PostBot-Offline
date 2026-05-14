@@ -1,9 +1,14 @@
 <p align="center">
 	<img alt="logo" src="https://postbot.exmay.com/docs/images/postbot_logo.svg" width="150" height="150">
 </p>
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">PostBot 内容同步助手 v1.1.20</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">PostBot 内容同步助手 v1.1.20-offline（离线版·无需登录）</h1>
+
+> **声明**：本项目是 [PostBot](https://github.com/gitcoffee-os/postbot) 的非官方衍生版本（Fork）。
+> 移除了对 postbot.exmay.com 云端服务的依赖，**无需注册/登录**即可直接使用本地多平台发布功能。
+> 原始项目版权归 GitCoffee Team 所有，遵循 GitCoffee Open Source License (Apache 2.0 + 附加条款)。
+> 本项目仅修改了登录/发布流程，保留了原始 LOGO、品牌标识及版权信息。详见 [NOTICE](./NOTICE) 文件。
 <h4 align="center">
-	一款开源的多平台内容同步分发生产力工具。
+	一款开源的多平台内容同步分发生产力工具（离线版·无需登录）。
 	<br />
 	支持将文章、笔记、动态、图片、视频、音频等内容，一键同步发布至主流媒体平台。
 </h4>

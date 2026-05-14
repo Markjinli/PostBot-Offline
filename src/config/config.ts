@@ -12,6 +12,9 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * MODIFIED: PostBot-Offline fork — changed appId to avoid upstream conflict.
+ * See NOTICE file for details.
  */
 // export const BASE_URL = process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://postbot.exmay.com';
 import { appSettings, saveExploreVersionSetting } from './setting';
@@ -22,7 +25,7 @@ export const config = appSettings;
 
 export const BASE_URL = 'https://postbot.exmay.com';
 export const EXPLORE_BASE_URL = 'https://postar.exmay.com';
-export const appId = "postbot";
+export const appId = "postbot-offline";
 
 // Dynamic URL based on explore version setting
 export const getPostBotBaseUrl = () => {

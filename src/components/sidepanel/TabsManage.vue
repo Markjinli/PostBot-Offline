@@ -12,6 +12,9 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * MODIFIED: PostBot-Offline fork — new-task button triggers local modal instead of server page.
+ * See NOTICE file for details.
  */
 <template>
     <div>
@@ -35,14 +38,12 @@
                     <div>
                       <Empty description="你还没有进行中的同步任务" />
                     </div>
-                    <a :href="`${getPostBotBaseUrl()}/exmay/postbot/media/publish`">
-                      <Button type="primary" shape="round" :size="size" style="background-color:#1AAD19;background-color: #bd34fe;" @click="onPlus">
-                          <template #icon>
-                          <PlusOutlined />
-                          </template>
-                          新建同步任务
+                    <Button type="primary" shape="round" :size="size" style="background-color: #722ed1;" @click="onPlus">
+                        <template #icon>
+                        <PlusOutlined />
+                        </template>
+                        新建同步任务（离线）
                       </Button>
-                    </a>
                 </Space>
               </div>
               <TaskList />
@@ -288,7 +289,11 @@
   }
 
   const onPlus = () => {
-    chrome.tabs.create({ url: `${getPostBotBaseUrl()}/exmay/postbot/media/publish` });
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      if (tabs[0]?.id) {
+        chrome.tabs.sendMessage(tabs[0].id, { action: 'previewContent' });
+      }
+    });
   }
 
   const onShowSwitchChange = (checked) => {

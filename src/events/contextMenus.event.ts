@@ -13,6 +13,9 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * MODIFIED: PostBot-Offline fork — removed server login check.
+ * See NOTICE file for details.
  */
 import { getSelectionContent } from "~utils/content";
 
@@ -39,20 +42,11 @@ export const initContextMenusEvent = () => {
   });
 
   const handelSyncData = async (info, tab) => {
-
-    const res = await isLoginApi({});
-    console.log('res', res);
-    if (!res?.data?.login) {
-      chrome.tabs.sendMessage(tab.id, { action: "doLogin" }, (response) => {
-        console.log(response.data);  // 在这里处理返回的数据
-      });
-      return;
-    }
-
+    // 离线模式：跳过登录检查，直接提取内容
     const url = info.linkUrl || info.frameUrl || info.pageUrl;
 
     chrome.tabs.sendMessage(tab.id, { action: "previewContent", tabTitle: tab.title, tabUrl: url }, (response) => {
-      console.log(response.content);  // 在这里处理返回的网页内容
+      console.log(response.content);
     });
   }
 }

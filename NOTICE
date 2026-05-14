@@ -1,0 +1,48 @@
+PostBot-Offline
+Copyright (c) 2026 PostBot-Offline Contributors
+
+This is a DERIVATIVE WORK based on PostBot (https://github.com/gitcoffee-os/postbot),
+originally created by the GitCoffee Team.
+
+ORIGINAL PROJECT:
+  - Repository: https://github.com/gitcoffee-os/postbot
+  - Copyright: (c) 2025-2099 GitCoffee All Rights Reserved.
+  - License: GitCoffee Open Source License (Apache 2.0 with additional terms)
+
+MODIFICATIONS MADE (v1.1.20-offline):
+  - src/api/media/user.api.ts:
+      Mocked isLoginApi to always return logged-in state.
+      Mocked userInfoApi to return offline-mode user data.
+      Eliminates dependency on postbot.exmay.com authentication.
+
+  - src/contents/components/PostbotModal.tsx:
+      Removed login gate; platform selector added directly in the modal.
+      "Publish now" sends PUBLISH_NOW locally instead of opening exmay.com.
+      Complete platform selection UI integrated.
+
+  - src/events/contextMenus.event.ts:
+      Removed server login check from right-click context menu handler.
+
+  - src/components/sidepanel/TabsManage.vue:
+      "New sync task" button now triggers local content preview
+      instead of navigating to exmay.com publish page.
+
+  - src/contents/services/message.services.ts:
+      doLogin action now opens local preview modal instead of server page.
+
+  - src/config/config.ts:
+      appId changed to "postbot-offline" to avoid upstream conflicts.
+
+  - package.json:
+      Renamed to PostBot-Offline; version tagged 1.1.20-offline.
+
+This derivative work is distributed under the same license terms as the original.
+All original copyright, patent, trademark, and attribution notices are retained
+in the applicable source files.
+
+The original interactive design and LOGO remain intact per the GitCoffee
+Open Source License additional terms.
+
+THIRD-PARTY NOTICES:
+  This product includes software developed by the GitCoffee Team
+  (https://github.com/gitcoffee-os).
